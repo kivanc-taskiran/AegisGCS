@@ -1,0 +1,14 @@
+services:
+  aegis-gcs:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: aegis-gcs
+    ports:
+      - "8080:8080"
+    environment:
+      - NODE_ENV=production
+      - PORT=8080
+      - TICK_RATE_HZ=60
+      - SERVE_CLIENT=true
+    restart: unless-stopped

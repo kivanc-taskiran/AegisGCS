@@ -1,0 +1,28 @@
+{
+  "name": "aegis-gcs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AegisGCS — Real-Time Autonomous UAV Fleet & Mission-Critical HMI Ground Control Station",
+  "author": "Kıvanç Mete Taşkıran <kivancmetetaskiran@gmail.com>",
+  "license": "MIT",
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n SERVER,CLIENT -c cyan,green \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "npm --workspace=@aegis-gcs/server run dev",
+    "dev:client": "npm --workspace=@aegis-gcs/client run dev",
+    "build": "npm --workspace=@aegis-gcs/shared run build && npm --workspace=@aegis-gcs/server run build && npm --workspace=@aegis-gcs/client run build",
+    "typecheck": "npm --workspace=@aegis-gcs/shared run build && npm --workspace=@aegis-gcs/shared run typecheck && npm --workspace=@aegis-gcs/server run typecheck && npm --workspace=@aegis-gcs/client run typecheck",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "start": "npm --workspace=@aegis-gcs/server run start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1"
+  }
+}

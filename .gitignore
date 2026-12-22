@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+shared/dist/
+server/dist/
+client/dist/
+*.tsbuildinfo
+
+# Logs & OS artifacts
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Environment & IDE
+.env
+.env.local
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Test coverage
+coverage/
